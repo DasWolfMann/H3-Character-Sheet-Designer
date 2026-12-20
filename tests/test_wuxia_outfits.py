@@ -8,10 +8,10 @@ from h3_character_sheet.state_13 import DEFAULT_STATE, SETTINGS
 from h3_character_sheet.view_catalog_13 import PRESETS, VIEW_IDS
 
 WUXIA = {
-    'hanfu_robe': ('Hanfu-style robe', 'left front panel'),
-    'sect_uniform': ('Layered sect uniform', 'cultivation-sect uniform'),
-    'wide_sleeves': ('wide, deep hanging sleeves', 'wide, deep hanging sleeves'),
-    'martial_robe': ('Wuxia martial outfit', 'Wuxia martial-artist outfit'),
+    'hanfu_robe': ('Traditional Chinese Hanfu robe', 'traditional Chinese Hanfu robe, not a Japanese kimono'),
+    'sect_uniform': ('Chinese Xianxia sect uniform', 'Chinese Xianxia cultivation-sect uniform'),
+    'wide_sleeves': ('Chinese Hanfu robe with wide', 'Chinese Hanfu robe with wide'),
+    'martial_robe': ('Chinese Wuxia martial outfit', 'Chinese Wuxia martial-artist outfit'),
 }
 
 
@@ -20,6 +20,13 @@ class WuxiaOutfitTests(unittest.TestCase):
         for value in SETTINGS['clothing_type'][1:]:
             self.assertIn(('clothing_type', value), IMAGE_SETTINGS)
         self.assertTrue(set(WUXIA).issubset(SETTINGS['clothing_type']))
+
+    def test_presets_name_chinese_garments(self):
+        for value in WUXIA:
+            image_text = IMAGE_SETTINGS[('clothing_type', value)]
+            self.assertIn('Chinese', image_text)
+            for word in ('kimono', 'hakama', 'obi', 'Japanese'):
+                self.assertNotIn(word, image_text)
 
     def test_presets_reach_image_and_extended_prompts(self):
         for value, (image_text, extended_text) in WUXIA.items():

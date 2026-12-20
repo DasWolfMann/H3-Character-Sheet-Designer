@@ -140,10 +140,10 @@ class MiniMaxImageTests(unittest.TestCase):
 
         for clothing_type, instruction in (('pants', 'Trousers for the lower garment.'),
                                            ('skirt_robe', 'Skirt or robe for the lower garment.'),
-                                           ('hanfu_robe', 'Hanfu-style robe'),
-                                           ('sect_uniform', 'Layered sect uniform'),
-                                           ('wide_sleeves', 'wide, deep hanging sleeves'),
-                                           ('martial_robe', 'Wuxia martial outfit')):
+                                           ('hanfu_robe', 'Traditional Chinese Hanfu robe'),
+                                           ('sect_uniform', 'Chinese Xianxia sect uniform'),
+                                           ('wide_sleeves', 'Chinese Hanfu robe with wide, deep hanging sleeves'),
+                                           ('martial_robe', 'Chinese Wuxia martial outfit')):
             with self.subTest(clothing_type=clothing_type):
                 raw = json.dumps({**state, 'clothing_type': clothing_type})
                 selected = compile_minimax_image_state(raw, use_layout_image=True)
