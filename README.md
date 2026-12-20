@@ -20,7 +20,7 @@ Open **Prompts**, click the card at the position you want to edit, and choose **
 | 5 · Lower center | `Show a sad, sobbing expression.` |
 | 6 · Lower right | `Show a frightened, trembling expression.` |
 
-**Expression set** above the cards switches all six prompts at once. **Cultivator (Wuxia / Xianxia)** fills the slots, in order, with meditative calm, a knowing smile, sudden enlightenment, killing intent, qi-surging defiance and arrogant disdain. The set is saved as ordinary per-card prompts, so you can still edit any card; the picker then shows **Custom**. **Standard** clears all six expression prompts.
+**Expression set** above the cards switches all six prompts at once. **Chinese cultivator · 修仙 (Wuxia / Xianxia)** fills the slots, in order, with Chinese-genre expressions: Daoist meditation (入定), an immortal's knowing smile (淡笑), sudden enlightenment (顿悟), a swordsman's killing intent (杀气), qi-surging defiance (不屈) and a young master's arrogant disdain (傲慢). The prompts name the Chinese wuxia/xianxia roles in English and leave out Chinese characters, so no text is drawn on the sheet. The set is saved as ordinary per-card prompts, so you can still edit any card; the picker then shows **Custom**. **Standard** clears all six expression prompts.
 
 ## What's New — v1.5.3
 

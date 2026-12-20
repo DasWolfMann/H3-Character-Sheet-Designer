@@ -19,18 +19,12 @@ EXPRESSION_DESCRIPTIONS = {
 # Mirrored in web/reference13_state.js; keep the text identical.
 EXPRESSION_PRESETS = {
     'cultivator': {
-        'expression_neutral': 'Show a serene, meditative calm expression: eyes half-closed, '
-                              'relaxed brow, steady breathing, as if circulating qi in seated meditation.',
-        'expression_joy': 'Show a faint, knowing smile of quiet confidence: composed eyes, '
-                          'one corner of the mouth slightly raised.',
-        'expression_surprise': 'Show a sudden-enlightenment expression: eyes wide and bright, '
-                               'lips parted, as if grasping a profound insight at the moment of breakthrough.',
-        'expression_anger': 'Show cold killing intent: a piercing, unblinking stare, '
-                            'brows drawn low, jaw set, the face otherwise still and icy.',
-        'expression_sadness': 'Show qi-surging defiance: teeth gritted, brows furrowed, eyes blazing with resolve, '
-                              'a thin trace of blood at one corner of the mouth, refusing to yield.',
-        'expression_confusion': 'Show cold, arrogant disdain: chin slightly raised, '
-                                'eyes looking down with contempt, mouth in a thin, dismissive line.',
+        'expression_neutral': 'Show the serene stillness of a Chinese Daoist cultivator in deep meditation: eyes half-closed, relaxed brow, steady breathing as qi circulates.',
+        'expression_joy': 'Show the faint, knowing smile of a composed Chinese xianxia immortal: calm eyes, one corner of the mouth slightly raised.',
+        'expression_surprise': 'Show the sudden enlightenment of a Chinese cultivator at the moment of breakthrough: eyes wide and bright, lips parted, as if grasping a profound insight.',
+        'expression_anger': 'Show the cold killing intent of a Chinese wuxia swordsman: a piercing, unblinking stare, brows drawn low, jaw set, the face otherwise still and icy.',
+        'expression_sadness': "Show a Chinese cultivator's qi-surging defiance: teeth gritted, brows furrowed, eyes blazing with resolve, a thin trace of blood at one corner of the mouth, refusing to yield.",
+        'expression_confusion': 'Show the cold, arrogant disdain of a Chinese xianxia young master: chin slightly raised, eyes looking down with contempt, mouth in a thin, dismissive line.',
     },
 }
 NATURAL_SURFACE = ('Preserve the character’s natural body surface, colors, markings and body structure from <Picture 1>. '

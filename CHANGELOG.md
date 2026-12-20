@@ -1,6 +1,6 @@
 # Unreleased
 
-Add an **Expression set** picker to the expression sheet's Prompts tab with a Cultivator (Wuxia / Xianxia) preset. It writes the six per-portrait prompt overrides, so saved workflows stay compatible with v1.5.5. Python helpers `apply_expression_preset` and `expression_preset_of` mirror the JS controller.
+Add an **Expression set** picker to the expression sheet's Prompts tab with a Chinese cultivator (Wuxia / Xianxia) preset. It writes the six per-portrait prompt overrides, so saved workflows stay compatible with v1.5.5. Python helpers `apply_expression_preset` and `expression_preset_of` mirror the JS controller.
 
 # v1.5.5
 

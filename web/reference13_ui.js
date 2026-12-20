@@ -10,10 +10,10 @@ const expressionLabels = {
 };
 // Slot names shown while every expression slot matches a named preset.
 const expressionPresetNames = {
-  en: {standard: 'Standard', cultivator: 'Cultivator (Wuxia / Xianxia)', custom: 'Custom',
-    cultivator_names: ['Meditative calm', 'Knowing smile', 'Enlightenment', 'Killing intent', 'Qi-surging defiance', 'Arrogant disdain']},
-  ja: {standard: '標準', cultivator: '修仙者（武侠・仙侠）', custom: 'カスタム',
-    cultivator_names: ['瞑想・静心', '含み笑い', '悟り', '殺気', '気の奔流・不屈', '傲慢・侮蔑']},
+  en: {standard: 'Standard', cultivator: 'Chinese cultivator · 修仙 (Wuxia / Xianxia)', custom: 'Custom',
+    cultivator_names: ['Meditation · 入定', 'Knowing smile · 淡笑', 'Enlightenment · 顿悟', 'Killing intent · 杀气', 'Qi-surging defiance · 不屈', 'Arrogant disdain · 傲慢']},
+  ja: {standard: '標準', cultivator: '中華修仙者（武侠・仙侠）', custom: 'カスタム',
+    cultivator_names: ['入定', '淡笑', '頓悟', '殺気', '不屈', '傲慢']},
 };
 function expressionNames(lang, state) {
   const preset = expressionPresetOf(state);
