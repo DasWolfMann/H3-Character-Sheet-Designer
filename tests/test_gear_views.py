@@ -35,6 +35,15 @@ class GearViewTests(unittest.TestCase):
             self.assertIn(view, VIEW_DETAILS)
             self.assertIn(view, VIEW_PROMPTS)
 
+    def test_gear_prompts_name_chinese_items(self):
+        weapon, accessories = VIEW_DETAILS['weapon'][1], VIEW_DETAILS['accessories'][1]
+        for word in ('Chinese-style', 'jian', 'dao', 'war fan', 'not a Japanese katana'):
+            self.assertIn(word, weapon)
+        for word in ('Chinese-style', 'jade pendant', 'hairpin'):
+            self.assertIn(word, accessories)
+        self.assertIn('jian', VIEW_PROMPTS['weapon'])
+        self.assertIn('Chinese-style', VIEW_PROMPTS['accessories'])
+
     def test_state_accepts_gear_in_canonical_order(self):
         parsed = parse_reference13_state(state(['accessories', 'weapon', 'body_front']))
         self.assertEqual(parsed['views'], ['body_front', 'weapon', 'accessories'])

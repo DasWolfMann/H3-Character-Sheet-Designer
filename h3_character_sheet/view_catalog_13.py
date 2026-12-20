@@ -48,10 +48,12 @@ VIEW_DETAILS = {
     'clothing_back': ('clothing back', 'One direct rear clothing detail of the same character wearing the outfit. Crop from the base of the neck to the complete lowest garment edge. Keep the head outside the frame and retain naturally visible arms and hands.'),
     'hands': ('hands detail', 'One isolated close-up of exactly two complete hands, one left and one right, cropped at the wrists. No head, torso or whole figure.'),
     'feet': ('feet and footwear detail', 'One isolated close-up of exactly one left and one right complete foot or footwear, including visible boot shafts. Show enclosing shoe surfaces as continuous material, with skin only through existing openings. No head, torso or whole figure.'),
-    'weapon': ('weapon detail', 'One isolated close-up of the character’s weapon from the reference, such as a straight sword, saber or folding fan. '
-               'Show the complete weapon once at a slight diagonal: blade or fan ribs, guard, hilt, pommel, tassel and any scabbard. '
+    'weapon': ('weapon detail', 'One isolated close-up of the character’s Chinese-style weapon from the reference, such as a jian straight double-edged sword, '
+               'a dao single-edged saber or a folding iron war fan; not a Japanese katana. '
+               'Show the complete weapon once at a slight diagonal: blade or fan ribs, guard, hilt, pommel, sword tassel and any scabbard. '
                'Keep its shape, length, materials, colors and ornaments. No hands, head, torso or whole figure.'),
-    'accessories': ('accessories detail', 'One isolated close-up of the character’s small accessories from the reference, such as a jade pendant, hairpin or belt ornament. '
+    'accessories': ('accessories detail', 'One isolated close-up of the character’s small Chinese-style accessories from the reference, such as a carved jade pendant (yupei), '
+                    'a hairpin (zan) or a knotted belt ornament. '
                     'Arrange each accessory once, side by side, with cords and tassels complete. '
                     'Keep their shapes, materials, carvings and colors. No head, hands, torso or whole figure.'),
 }

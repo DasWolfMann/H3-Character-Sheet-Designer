@@ -29,9 +29,10 @@ VIEW_PROMPTS = {
     'clothing_back': 'Extract the back of the outfit onto a white background. No human. The outfit is flat.',
     'hands': 'Close-up of both hands, including their coverings when present in the reference.',
     'feet': 'Close-up of both feet and their footwear when present in the reference.',
-    'weapon': ('Close-up of the character’s weapon from the reference, such as a sword, saber or folding fan, '
+    'weapon': ('Close-up of the character’s Chinese-style weapon from the reference, such as a jian sword, dao saber '
+               'or folding war fan, not a katana, '
                'shown complete with its hilt, tassel and scabbard when present. No hands or figure.'),
-    'accessories': ('Close-up of the character’s small accessories from the reference, such as a jade pendant or hairpin, '
+    'accessories': ('Close-up of the character’s small Chinese-style accessories from the reference, such as a jade pendant or hairpin, '
                     'side by side with cords and tassels complete. No figure.'),
 }
 

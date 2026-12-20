@@ -1,6 +1,6 @@
 # Unreleased
 
-Add optional **Weapon** and **Accessories** close-up views to MiniMax H3 Image and P-H3, for props such as a sword, saber or folding fan, or a jade pendant or hairpin. They sit in their own column to the right of hands and feet and appear as empty frames in the layout guide, since no mannequin artwork exists for props. **All · 13 views** and the other presets are unchanged. Not yet GPU-tested.
+Add optional **Weapon** and **Accessories** close-up views to MiniMax H3 Image and P-H3, for Chinese-style props such as a jian sword, dao saber or folding war fan, or a jade pendant or hairpin. They sit in their own column to the right of hands and feet and appear as empty frames in the layout guide, since no mannequin artwork exists for props. **All · 13 views** and the other presets are unchanged. Not yet GPU-tested.
 
 # v1.5.5
 
