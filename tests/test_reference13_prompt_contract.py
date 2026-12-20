@@ -152,7 +152,7 @@ class Reference13PromptContractTests(unittest.TestCase):
 
     def test_complete_outfit_framing_applies_to_single_clothing_and_thirteen_views(self):
         for guide in (False, True):
-            for shape in ('reference', 'pants', 'skirt_robe'):
+            for shape in ('reference', 'pants', 'skirt_robe', 'hanfu_robe', 'sect_uniform', 'wide_sleeves', 'martial_robe'):
                 for views in (['clothing_front'], ['clothing_back'], PRESETS['clothing'], PRESETS['detail']):
                     p = self.result(views, guide, clothing_type=shape)['prompt']
                     for view in ('clothing_front', 'clothing_back'):
