@@ -14,6 +14,19 @@ EXPRESSION_DESCRIPTIONS = {
     'expression_sadness': 'a sad, sobbing expression',
     'expression_confusion': 'a frightened, trembling expression',
 }
+# Named sets of expression prompts. A preset only fills the per-slot view_prompts
+# overrides, so saved JSON stays readable by builds that do not know the preset.
+# Mirrored in web/reference13_state.js; keep the text identical.
+EXPRESSION_PRESETS = {
+    'cultivator': {
+        'expression_neutral': 'Show the serene stillness of a Chinese Daoist cultivator in deep meditation: eyes half-closed, relaxed brow, steady breathing as qi circulates.',
+        'expression_joy': 'Show the faint, knowing smile of a composed Chinese xianxia immortal: calm eyes, one corner of the mouth slightly raised.',
+        'expression_surprise': 'Show the sudden enlightenment of a Chinese cultivator at the moment of breakthrough: eyes wide and bright, lips parted, as if grasping a profound insight.',
+        'expression_anger': 'Show the cold killing intent of a Chinese wuxia swordsman: a piercing, unblinking stare, brows drawn low, jaw set, the face otherwise still and icy.',
+        'expression_sadness': "Show a Chinese cultivator's qi-surging defiance: teeth gritted, brows furrowed, eyes blazing with resolve, a thin trace of blood at one corner of the mouth, refusing to yield.",
+        'expression_confusion': 'Show the cold, arrogant disdain of a Chinese xianxia young master: chin slightly raised, eyes looking down with contempt, mouth in a thin, dismissive line.',
+    },
+}
 NATURAL_SURFACE = ('Preserve the character’s natural body surface, colors, markings and body structure from <Picture 1>. '
                    'Keep the visible torso and lower body free of garments. Retain compatible accessories.')
 NATURAL_VIEW_PROMPTS = {
