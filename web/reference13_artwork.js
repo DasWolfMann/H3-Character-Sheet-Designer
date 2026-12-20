@@ -24,7 +24,28 @@ export function createExpressionOutline(view) {
   }
   return icon;
 }
+// Props have no mannequin artwork; a simple outline marks the card and guide slot.
+const gearOutlines = {
+  weapon: ['M50 6 22 46l-4-4L46 8z', 'M14 38l12 12', 'M20 44l-8 8 3 3 8-8', 'M13 55q-3 5-1 9m4-6q0 4 3 6'],
+  accessories: ['M32 6v14', 'M32 20a10 10 0 1 0 .1 0z', 'M32 26a4 4 0 1 0 .1 0z', 'M32 40v8m-3 0h6l-3 12z', 'M48 8 56 58', 'M44 10l8-4 2 6'],
+};
+export const GEAR_VIEWS = Object.freeze(Object.keys(gearOutlines));
+export function createGearOutline(view) {
+  const ns = 'http://www.w3.org/2000/svg';
+  const frame = document.createElement('span'); frame.className = 'h3-artwork h3-gear-artwork';
+  frame.dataset.artwork = view; frame.dataset.artworkSource = 'outline'; frame.setAttribute('aria-hidden', 'true');
+  const icon = document.createElementNS(ns, 'svg');
+  icon.setAttribute('viewBox', '0 0 64 64'); icon.setAttribute('aria-hidden', 'true');
+  icon.setAttribute('fill', 'none'); icon.setAttribute('stroke', '#7d929b'); icon.setAttribute('stroke-width', '2');
+  icon.setAttribute('stroke-linecap', 'round'); icon.setAttribute('stroke-linejoin', 'round');
+  Object.assign(icon.style, {width: '100%', height: '100%', display: 'block'});
+  for (const d of gearOutlines[view]) {
+    const path = document.createElementNS(ns, 'path'); path.setAttribute('d', d); icon.append(path);
+  }
+  frame.append(icon); return frame;
+}
 export function createArtwork(view, id, options = {}) {
+  if (GEAR_VIEWS.includes(view)) return createGearOutline(view);
   if (!options.garment || !view.startsWith('clothing_')) return legacyArtwork(view, id, options);
   const frame = document.createElement('span'); frame.className = 'h3-artwork'; frame.dataset.artwork = view;
   const img = document.createElement('img'); img.alt = ''; img.src = new URL('./assets/' + view + '_garment.png', import.meta.url).href;

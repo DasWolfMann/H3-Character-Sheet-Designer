@@ -1,5 +1,5 @@
 import {VIEW_IDS, EXPRESSION_VIEW_IDS, EXPRESSION_PRESETS, expressionPresetOf, PART_IDS, PART_PROMPT_MAX_LENGTH, PRESETS, V13_PRESETS, IMAGE_RESOLUTION_PROFILES, CLOTHING_VIEWS, effectiveViews, presetOf, StateError} from './reference13_state.js';
-import {createArtwork, createGuideArtwork, createExpressionOutline} from './reference13_artwork.js';
+import {createArtwork, createGuideArtwork, createExpressionOutline, createGearOutline, GEAR_VIEWS} from './reference13_artwork.js';
 import {MULTI_VIEW_IDS, MULTI_PRESETS, REFERENCE_INPUTS, REFERENCE_ROLES, SETTINGS, DEFAULTS, MULTI_MIRRORED_VIEWS} from './reference13_state.js';
 let sequence = 0;
 const expressionLabels = {
@@ -97,6 +97,9 @@ Object.assign(EN, {
   garmentTip: 'Referenced garments alone, with no head, limbs, skin, body or mannequin',
   face_right: 'Right portrait', face_3q_left: 'Left 3/4', face_3q_right: 'Right 3/4', face_back: 'Rear portrait',
   clothing_front: 'Clothing front', clothing_back: 'Clothing back',
+  weapon: 'Weapon', accessories: 'Accessories',
+  weapon_tip: 'Separate close-up of the reference weapon, such as a Chinese jian sword, dao saber or war fan, with hilt, tassel and scabbard',
+  accessories_tip: 'Separate close-up of small reference accessories, such as a Chinese jade pendant or hairpin',
   face_right_tip: 'Strict profile showing the character’s left side, head through chest',
   face_3q_left_tip: 'Three-quarter bust with the character’s right side nearer',
   face_3q_right_tip: 'Three-quarter bust with the character’s left side nearer',
@@ -120,6 +123,9 @@ Object.assign(JA, {
   garmentTip: '参照の衣服のみ。頭・手足・肌・身体・マネキンを描かない',
   face_right: '横顔・右', face_3q_left: '左斜め', face_3q_right: '右斜め', face_back: '頭部背面',
   clothing_front: '衣装正面', clothing_back: '衣装背面',
+  weapon: '武器', accessories: '装身具',
+  weapon_tip: '参照の中国式武器（剣・柳葉刀・鉄扇など）の独立した拡大図。柄・房飾り・鞘を含む',
+  accessories_tip: '参照の中国式装身具（玉佩・簪など）の独立した拡大図',
   face_right_tip: '人物本人の左側が見える横顔。髪全体から胸まで',
   face_3q_left_tip: '人物本人の右側が手前の45度の斜め顔。頭から胸まで',
   face_3q_right_tip: '人物本人の左側が手前の45度の斜め顔。頭から胸まで',
@@ -645,6 +651,7 @@ export function createDesignerUI({controller, v13 = false, imageNode = false, ve
           const box = element('div', 'h3-panel'); box.dataset.panel = panel.id;
           Object.assign(box.style, {left: `${left/p.width*100}%`, top: `${top/p.height*100}%`, width: `${(right-left)/p.width*100}%`, height: `${(bottom-top)/p.height*100}%`});
           if (panel.blank && p.guide_geometry.panel_fill) box.style.backgroundColor = p.guide_geometry.panel_fill;
+          if (panel.blank && GEAR_VIEWS.includes(panel.id)) box.append(createGearOutline(panel.id));
           if (expressions) {
             const index = EXPRESSION_VIEW_IDS.indexOf(panel.id);
             const label = `${index + 1}. ${expressionNames(language, controller.state)[index]}`;

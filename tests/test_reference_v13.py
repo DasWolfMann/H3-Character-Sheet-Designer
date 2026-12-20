@@ -1,6 +1,6 @@
 import copy, json, unittest
 from h3_character_sheet.state_13 import DEFAULT_STATE
-from h3_character_sheet.view_catalog_13 import PRESETS, VIEW_IDS
+from h3_character_sheet.view_catalog_13 import PRESETS, CORE_VIEW_IDS as VIEW_IDS
 from h3_character_sheet.minimax_image_compiler import compile_minimax_image_state
 from h3_character_sheet.reference_v13_compiler import compile_reference_v13_state
 from h3_character_sheet.on_compiler_13 import compile_reference13_state

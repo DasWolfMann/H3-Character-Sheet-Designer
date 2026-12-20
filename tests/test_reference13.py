@@ -16,7 +16,7 @@ from h3_character_sheet.reference13_node import H3CharacterSheetDesignerReferenc
 from h3_character_sheet.reference13_preview import compile_preview_request
 from h3_character_sheet.reference_compiler import compile_reference_state
 from h3_character_sheet.state_13 import DEFAULT_STATE, DEFAULT_STATE_JSON, parse_reference13_state
-from h3_character_sheet.view_catalog_13 import VIEW_IDS
+from h3_character_sheet.view_catalog_13 import CORE_VIEW_IDS as VIEW_IDS
 
 
 class Reference13Tests(unittest.TestCase):

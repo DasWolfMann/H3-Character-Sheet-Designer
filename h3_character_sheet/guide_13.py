@@ -4,7 +4,7 @@ from PIL import Image, ImageDraw, ImageOps, UnidentifiedImageError
 from .compiler import StateValidationError
 from .guide_geometry import BODY_CROPS, body_artwork_placements, body_baseline
 from .layout_image import ATLAS_CROPS, ATLAS_PATH, render_layout_image
-from .view_catalog_13 import CLOTHING_IDS, LEGACY_VIEW_IDS
+from .view_catalog_13 import CLOTHING_IDS, GEAR_IDS, LEGACY_VIEW_IDS
 
 EXTRA_SIZES = {'face_right': (325, 487), 'face_3q_left': (398, 490),
                'face_3q_right': (406, 490), 'face_back': (461, 483),
@@ -32,6 +32,11 @@ def derive_guide_geometry(layout, state, *, compact=False):
         left, top = round(x * width), round(y * height)
         right, bottom = round((x + w) * width), round((y + h) * height)
         if natural:
+            panels.append({'id': view, 'bounds': [left, top, right, bottom], 'blank': True,
+                           'rect': [left, top, max(1, right-left), max(1, bottom-top)]})
+            continue
+        if view in GEAR_IDS:
+            # No mannequin artwork exists for props: an empty frame marks the slot.
             panels.append({'id': view, 'bounds': [left, top, right, bottom], 'blank': True,
                            'rect': [left, top, max(1, right-left), max(1, bottom-top)]})
             continue
