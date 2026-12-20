@@ -1,6 +1,7 @@
 # Unreleased
 
-Add optional **Weapon** and **Accessories** close-up views to MiniMax H3 Image and P-H3, for Chinese-style props such as a jian sword, dao saber or folding war fan, or a jade pendant or hairpin. They sit in their own column to the right of hands and feet and appear as empty frames in the layout guide, since no mannequin artwork exists for props. **All · 13 views** and the other presets are unchanged. Not yet GPU-tested.
+- Add four Wuxia / Xianxia choices to Clothing shape in MiniMax H3 Image and P-H3: Chinese Hanfu robe, Xianxia sect uniform, Hanfu wide-sleeved robe and Wuxia martial outfit. All four name traditional Chinese garments so the model does not drift toward Japanese kimono or hakama. Each adds an outfit-level instruction to the full-body and clothing views; head-only sheets are unchanged. Not yet checked against real H3 output.
+- Add optional **Weapon** and **Accessories** close-up views to MiniMax H3 Image and P-H3, for Chinese-style props such as a jian sword, dao saber or folding war fan, or a jade pendant or hairpin. They sit in their own column to the right of hands and feet and appear as empty frames in the layout guide, since no mannequin artwork exists for props. **All · 13 views** and the other presets are unchanged. Not yet GPU-tested.
 
 # v1.5.5
 

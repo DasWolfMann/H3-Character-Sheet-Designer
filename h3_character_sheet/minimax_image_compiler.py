@@ -59,7 +59,19 @@ SETTINGS = {
     ('footwear_state', 'unshod'): 'Shoes removed; retain reference socks or tights.',
     ('clothing_type', 'pants'): 'Trousers for the lower garment.',
     ('clothing_type', 'skirt_robe'): 'Skirt or robe for the lower garment.',
+    # The Wuxia / Xianxia presets are traditional Chinese garments, not Japanese ones.
+    ('clothing_type', 'hanfu_robe'): ('Traditional Chinese Hanfu robe: jiaoling cross collar with the left front panel over the right, '
+                                      'wide cloth sash at the waist, long continuous hem to the ankles.'),
+    ('clothing_type', 'sect_uniform'): ('Chinese Xianxia sect uniform in Hanfu construction: cross-collar inner robe showing '
+                                        'beneath a matching outer robe, cloth sash or jade-ornamented belt, '
+                                        'side-slit outer hem over trousers.'),
+    ('clothing_type', 'wide_sleeves'): ('Chinese Hanfu robe with wide, deep hanging sleeves that fall well below the wrists, '
+                                        'long continuous hem; hands stay visible.'),
+    ('clothing_type', 'martial_robe'): ('Chinese Wuxia martial outfit: fitted cross-collar jacket or knee-length side-slit robe, '
+                                        'wide cloth belt, trousers, wrapped cloth forearm bracers.'),
 }
+# Outfit presets that change more than the lower garment.
+OUTFIT_CLOTHING_TYPES = frozenset({'hanfu_robe', 'sect_uniform', 'wide_sleeves', 'martial_robe'})
 
 def _arranged_columns(layout):
     columns = {}
@@ -198,8 +210,9 @@ def compile_minimax_image_state(state_json, **kwargs):
                                    'match where its hem sits along the thigh. '
                                    'Retain the original length and visible layers of a continuous robe.')
         if state['clothing_type'] != 'reference':
+            shape = 'outfit' if state['clothing_type'] in OUTFIT_CLOTHING_TYPES else 'lower-garment'
             for view in CLOTHING_IDS:
-                defaults[view] += ' The selected lower-garment shape takes precedence where it changes the reference cut.'
+                defaults[view] += f' The selected {shape} shape takes precedence where it changes the reference cut.'
     if state['hand_state'] == 'bare':
         defaults['hands'] = 'Close-up of both hands.'
     if state['footwear_state'] == 'unshod':

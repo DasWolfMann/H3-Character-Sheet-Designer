@@ -171,7 +171,7 @@ domTest('P-H3 v1.5.2 has object-only clothing cards, screen directions and a ded
   assert.equal(profile.querySelector('.h3-card-label').textContent, 'Left-facing profile');
   assert.equal(profile.querySelector('[data-artwork]').style.transform, '');
   const shape = root.querySelector('[data-appearance-choice="clothing_type"]');
-  assert.deepEqual([...shape.options].map(o => [o.value,o.textContent]), [['reference','Auto'],['pants','Pants'],['skirt_robe','Skirt / robe'],['none','No clothing · natural body surface']]);
+  assert.deepEqual([...shape.options].map(o => [o.value,o.textContent]), [['reference','Auto'],['pants','Pants'],['skirt_robe','Skirt / robe'],['hanfu_robe','Chinese Hanfu robe'],['sect_uniform','Xianxia sect uniform'],['wide_sleeves','Hanfu wide-sleeved robe'],['martial_robe','Wuxia martial outfit'],['none','No clothing · natural body surface']]);
   assert(root.querySelector('.h3r13-choices .h3-preset-row'));
   root.querySelector('[data-tab="settings"]').click();
   assert.equal(root.querySelector('.h3-v13-settings').hidden, false);
