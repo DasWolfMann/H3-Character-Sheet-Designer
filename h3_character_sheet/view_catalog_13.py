@@ -14,6 +14,25 @@ EXPRESSION_DESCRIPTIONS = {
     'expression_sadness': 'a sad, sobbing expression',
     'expression_confusion': 'a frightened, trembling expression',
 }
+# Named sets of expression prompts. A preset only fills the per-slot view_prompts
+# overrides, so saved JSON stays readable by builds that do not know the preset.
+# Mirrored in web/reference13_state.js; keep the text identical.
+EXPRESSION_PRESETS = {
+    'cultivator': {
+        'expression_neutral': 'Show a serene, meditative calm expression: eyes half-closed, '
+                              'relaxed brow, steady breathing, as if circulating qi in seated meditation.',
+        'expression_joy': 'Show a faint, knowing smile of quiet confidence: composed eyes, '
+                          'one corner of the mouth slightly raised.',
+        'expression_surprise': 'Show a sudden-enlightenment expression: eyes wide and bright, '
+                               'lips parted, as if grasping a profound insight at the moment of breakthrough.',
+        'expression_anger': 'Show cold killing intent: a piercing, unblinking stare, '
+                            'brows drawn low, jaw set, the face otherwise still and icy.',
+        'expression_sadness': 'Show qi-surging defiance: teeth gritted, brows furrowed, eyes blazing with resolve, '
+                              'a thin trace of blood at one corner of the mouth, refusing to yield.',
+        'expression_confusion': 'Show cold, arrogant disdain: chin slightly raised, '
+                                'eyes looking down with contempt, mouth in a thin, dismissive line.',
+    },
+}
 NATURAL_SURFACE = ('Preserve the character’s natural body surface, colors, markings and body structure from <Picture 1>. '
                    'Keep the visible torso and lower body free of garments. Retain compatible accessories.')
 NATURAL_VIEW_PROMPTS = {

@@ -20,6 +20,8 @@ Open **Prompts**, click the card at the position you want to edit, and choose **
 | 5 · Lower center | `Show a sad, sobbing expression.` |
 | 6 · Lower right | `Show a frightened, trembling expression.` |
 
+**Expression set** above the cards switches all six prompts at once. **Cultivator (Wuxia / Xianxia)** fills the slots, in order, with meditative calm, a knowing smile, sudden enlightenment, killing intent, qi-surging defiance and arrogant disdain. The set is saved as ordinary per-card prompts, so you can still edit any card; the picker then shows **Custom**. **Standard** clears all six expression prompts.
+
 ## What's New — v1.5.3
 
 - In **MiniMax H3 Image**, choose **Clothing shape → Short skirt · match reference hem** when the reference has a separate short skirt. With **All · 13 views** and **Use Layout Image** on, the prompt follows the guide's full-body framing and matches the skirt hem to its position on the thigh. The two pale outfit slots in the guide mark where the model should draw the clothing front and back.
