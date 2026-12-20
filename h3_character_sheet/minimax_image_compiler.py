@@ -10,7 +10,7 @@ from .on_compiler_13 import compile_reference13_state
 from .state_13 import applicable_settings, effective_views, part_views, serialize_reference13_state
 from .reference_compiler import STYLE_PROMPTS
 from .appearance_policy_13 import ROLE_NAMES, build_appearance_policy, unused_reference_instructions
-from .view_catalog_13 import BODY_IDS, CLOTHING_IDS, NATURAL_SURFACE, NATURAL_VIEW_PROMPTS, PORTRAIT_IDS, PRESETS, VIEW_IDS
+from .view_catalog_13 import BODY_IDS, CLOTHING_IDS, CORE_VIEW_IDS, GEAR_IDS, NATURAL_SURFACE, NATURAL_VIEW_PROMPTS, PORTRAIT_IDS, PRESETS
 
 RESOLUTION_PROFILES = ('current', 'high', 'max_8mp', 'max_16mp')
 EIGHT_MP = 8_000_000
@@ -29,6 +29,10 @@ VIEW_PROMPTS = {
     'clothing_back': 'Extract the back of the outfit onto a white background. No human. The outfit is flat.',
     'hands': 'Close-up of both hands, including their coverings when present in the reference.',
     'feet': 'Close-up of both feet and their footwear when present in the reference.',
+    'weapon': ('Close-up of the character’s weapon from the reference, such as a sword, saber or folding fan, '
+               'shown complete with its hilt, tassel and scabbard when present. No hands or figure.'),
+    'accessories': ('Close-up of the character’s small accessories from the reference, such as a jade pendant or hairpin, '
+                    'side by side with cords and tassels complete. No figure.'),
 }
 
 GUIDED_OUTFIT_PROMPTS = {
@@ -178,7 +182,7 @@ def compile_minimax_image_state(state_json, **kwargs):
         return apply_expression_sheet(result, kwargs.get('style', 'none'))
     defaults = dict(VIEW_PROMPTS)
     overrides = state.get('view_prompts', {})
-    guided_full_sheet = result['guide_enabled'] and not natural and set(views) == set(VIEW_IDS)
+    guided_full_sheet = result['guide_enabled'] and not natural and set(views) == set(CORE_VIEW_IDS)
     guide_skirt_framing = (guided_full_sheet and short_skirt and not any(view in overrides for view in BODY_IDS))
     if guided_full_sheet:
         geometry = result['guide_geometry']
@@ -214,7 +218,7 @@ def compile_minimax_image_state(state_json, **kwargs):
 
     style_instruction = STYLE_PROMPTS[style]
     single = len(views) == 1
-    all_views = len(views) == len(VIEW_IDS) and not result['guide_enabled']
+    all_views = set(views) == set(CORE_VIEW_IDS) and not result['guide_enabled']
     hand_foot_pair = set(views) == {'hands', 'feet'} and not result['guide_enabled']
     garment_only = all(v.startswith('clothing_') for v in views)
     subject = 'outfit' if garment_only else 'character'
@@ -222,7 +226,7 @@ def compile_minimax_image_state(state_json, **kwargs):
     if not style_instruction:
         design += ' and rendering style'
     if single:
-        target = ('detail illustration from <Picture 1>' if views[0] in {'hands', 'feet'}
+        target = ('detail illustration from <Picture 1>' if views[0] in {'hands', 'feet', *GEAR_IDS}
                   else f'illustration of the {subject} from <Picture 1>')
         lines = [f'Create a single centered {target}.']
     elif hand_foot_pair:

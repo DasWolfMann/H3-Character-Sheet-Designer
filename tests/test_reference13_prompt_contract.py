@@ -5,7 +5,7 @@ import unittest
 
 from h3_character_sheet.on_compiler_13 import compile_reference13_state
 from h3_character_sheet.state_13 import DEFAULT_STATE
-from h3_character_sheet.view_catalog_13 import PRESETS, VIEW_IDS
+from h3_character_sheet.view_catalog_13 import PRESETS, CORE_VIEW_IDS as VIEW_IDS
 
 
 class Reference13PromptContractTests(unittest.TestCase):

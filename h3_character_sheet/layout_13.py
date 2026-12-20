@@ -3,7 +3,7 @@ from fractions import Fraction
 
 from .compiler import DEFAULT_MAX_RESOLUTION, _ceil_32, _round_coordinate, _size_value, compute_layout
 from .state_13 import legacy_state
-from .view_catalog_13 import BODY_IDS, CLOTHING_IDS, LEGACY_VIEW_IDS, PORTRAIT_IDS, VIEW_DETAILS
+from .view_catalog_13 import BODY_IDS, CLOTHING_IDS, GEAR_IDS, LEGACY_VIEW_IDS, PORTRAIT_IDS, VIEW_DETAILS
 
 
 def compute_semantic_layout(state, *, max_resolution=DEFAULT_MAX_RESOLUTION, separate_details=False):
@@ -23,6 +23,7 @@ def compute_semantic_layout(state, *, max_resolution=DEFAULT_MAX_RESOLUTION, sep
     bodies = [view for view in BODY_IDS if view in views]
     clothes = [view for view in CLOTHING_IDS if view in views]
     details = [view for view in ('hands', 'feet') if view in views]
+    gear = [view for view in GEAR_IDS if view in views]
     groups = []
     if portraits:
         cols = 1 if separate_details else min(2, len(portraits))
@@ -33,10 +34,12 @@ def compute_semantic_layout(state, *, max_resolution=DEFAULT_MAX_RESOLUTION, sep
                         for i, view in enumerate(portraits)}))
     for view in (*bodies, *clothes):
         groups.append((body_w, {view: (Fraction(0), Fraction(0), body_w, h)}))
-    if details:
-        cell_h = (h - (len(details) - 1) * gap) / len(details)
-        groups.append((aux_w, {view: (Fraction(0), i * (cell_h + gap), aux_w, cell_h)
-                              for i, view in enumerate(details)}))
+    # Gear gets its own column to the right of hands and feet, stacked the same way.
+    for column in (details, gear):
+        if column:
+            cell_h = (h - (len(column) - 1) * gap) / len(column)
+            groups.append((aux_w, {view: (Fraction(0), i * (cell_h + gap), aux_w, cell_h)
+                                  for i, view in enumerate(column)}))
     ideal_w = sum(w for w, _ in groups) + (len(groups) - 1) * gap + 2 * margin
     ideal_h = h + 2 * margin
     width, height = ((_ceil_32(ideal_w), _ceil_32(ideal_h)) if size['mode'] == 'auto'

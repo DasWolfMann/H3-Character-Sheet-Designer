@@ -3,7 +3,11 @@ from .compiler import BODY_IDS, PRESETS as LEGACY_PRESETS, VIEW_IDS as LEGACY_VI
 
 PORTRAIT_IDS = ('face_front', 'face_left', 'face_right', 'face_3q_left', 'face_3q_right', 'face_back')
 CLOTHING_IDS = ('clothing_front', 'clothing_back')
-VIEW_IDS = (*PORTRAIT_IDS, *BODY_IDS, *CLOTHING_IDS, 'hands', 'feet')
+# The original 13 views. Presets and the GPU-tuned "All · 13 views" layouts use only these.
+CORE_VIEW_IDS = (*PORTRAIT_IDS, *BODY_IDS, *CLOTHING_IDS, 'hands', 'feet')
+# Optional prop close-ups (e.g. Wuxia weapons and jade ornaments), laid out like hands and feet.
+GEAR_IDS = ('weapon', 'accessories')
+VIEW_IDS = (*CORE_VIEW_IDS, *GEAR_IDS)
 # Keep the stored slot IDs so existing custom prompts still open.
 EXPRESSION_CONTENT_ALIASES = {'expression_sadness': 'sobbing', 'expression_confusion': 'fear and trembling'}
 EXPRESSION_DESCRIPTIONS = {
@@ -29,7 +33,7 @@ NATURAL_VIEW_PROMPTS = {
     'hands': 'One close-up of the character’s hands or forepaws as shown in the reference. Keep their shape and surface markings.',
     'feet': 'One close-up of the character’s feet or hind paws as shown in the reference. Keep their shape and surface markings.',
 }
-PRESETS = {**LEGACY_PRESETS, 'head': PORTRAIT_IDS, 'clothing': CLOTHING_IDS, 'detail': VIEW_IDS}
+PRESETS = {**LEGACY_PRESETS, 'head': PORTRAIT_IDS, 'clothing': CLOTHING_IDS, 'detail': CORE_VIEW_IDS}
 VIEW_DETAILS = {
     'face_front': ('front portrait', 'One front-facing bust, complete head and hair through the upper chest. Both eyes visible; no waist, legs or feet.'),
     'face_left': ('screen-right-facing profile portrait', 'One strict profile bust, complete head and hair through the upper chest. The nose points to the RIGHT edge of the sheet. One visible eye; no front or three-quarter view.'),
@@ -44,4 +48,10 @@ VIEW_DETAILS = {
     'clothing_back': ('clothing back', 'One direct rear clothing detail of the same character wearing the outfit. Crop from the base of the neck to the complete lowest garment edge. Keep the head outside the frame and retain naturally visible arms and hands.'),
     'hands': ('hands detail', 'One isolated close-up of exactly two complete hands, one left and one right, cropped at the wrists. No head, torso or whole figure.'),
     'feet': ('feet and footwear detail', 'One isolated close-up of exactly one left and one right complete foot or footwear, including visible boot shafts. Show enclosing shoe surfaces as continuous material, with skin only through existing openings. No head, torso or whole figure.'),
+    'weapon': ('weapon detail', 'One isolated close-up of the character’s weapon from the reference, such as a straight sword, saber or folding fan. '
+               'Show the complete weapon once at a slight diagonal: blade or fan ribs, guard, hilt, pommel, tassel and any scabbard. '
+               'Keep its shape, length, materials, colors and ornaments. No hands, head, torso or whole figure.'),
+    'accessories': ('accessories detail', 'One isolated close-up of the character’s small accessories from the reference, such as a jade pendant, hairpin or belt ornament. '
+                    'Arrange each accessory once, side by side, with cords and tassels complete. '
+                    'Keep their shapes, materials, carvings and colors. No head, hands, torso or whole figure.'),
 }

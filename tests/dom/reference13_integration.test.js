@@ -249,7 +249,7 @@ for (const nodeType of ['MiniMaxH3ImageCharacterSheetDesigner', 'H3CharacterShee
     apply.click(); h.resolve(); await tick();
     const saved = item.serialize().widgets_values[0];
     toggle.click(); h.resolve(); await tick();
-    assert.equal(picker.querySelectorAll('input').length, 13);
+    assert.equal(picker.querySelectorAll('input').length, 15);
     original.value = saved; item.onConfigure(); h.resolve(); await tick();
     picker.querySelector('[value="expression_joy"]').click(); assert.equal(input.value, 'A quiet smile');
     reset.click(); h.resolve(); await tick();
@@ -408,5 +408,24 @@ domTest('Head 6 shows the pale guide areas without artwork in No clothing', asyn
       assert(boxes.every(box => box.style.backgroundColor === 'rgb(238, 240, 242)'));
       assert.equal(sheet.querySelectorAll('[data-artwork]').length, 0);
     }
+  }
+});
+
+domTest('Current designers offer weapon and accessory cards outside the All · 13 views preset', t => {
+  for (const type of ['H3CharacterSheetDesignerReferenceV13', 'MiniMaxH3ImageCharacterSheetDesigner']) {
+    const h = setup(); t.after(h.cleanup); const {item, record} = h.node(type);
+    const root = record.ui.root, select = root.querySelector('.h3-preset-row select');
+    for (const [view, label] of [['weapon', 'Weapon'], ['accessories', 'Accessories']]) {
+      const card = root.querySelector(`.h3-card[data-view="${view}"]`);
+      assert(card, `${type} shows the ${view} card`);
+      assert.equal(card.querySelector('.h3-card-label').textContent, label);
+      assert.equal(card.querySelector('[data-artwork]').dataset.artworkSource, 'outline');
+      assert.equal(card.getAttribute('aria-pressed'), 'false');
+    }
+    choose(select, 'detail');
+    assert.equal(JSON.parse(item.serialize().widgets_values[0]).views.length, 13);
+    root.querySelector('.h3-card[data-view="weapon"]').click();
+    assert.deepEqual(JSON.parse(item.serialize().widgets_values[0]).views.slice(-3), ['hands', 'feet', 'weapon']);
+    assert.equal(select.value, 'custom');
   }
 });

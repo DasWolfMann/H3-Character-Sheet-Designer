@@ -4,9 +4,13 @@ import {
   validatePartPrompt, PART_IDS, VIEW_IDS as LEGACY_VIEWS,
 } from './state.js';
 export {PART_IDS, PART_PROMPT_MAX_LENGTH, StateError} from './state.js';
-export const MULTI_VIEW_IDS = Object.freeze(['face_front', 'face_left', 'face_right', 'face_3q_left', 'face_3q_right', 'face_back', 'body_front', 'body_left', 'body_back', 'clothing_front', 'clothing_back', 'hands', 'feet']);
+// The original 13 views. "All · 13 views" keeps meaning exactly these.
+export const CORE_VIEW_IDS = Object.freeze(['face_front', 'face_left', 'face_right', 'face_3q_left', 'face_3q_right', 'face_back', 'body_front', 'body_left', 'body_back', 'clothing_front', 'clothing_back', 'hands', 'feet']);
+// Optional prop close-ups, mirrored from view_catalog_13.GEAR_IDS.
+export const GEAR_VIEW_IDS = Object.freeze(['weapon', 'accessories']);
+export const MULTI_VIEW_IDS = Object.freeze([...CORE_VIEW_IDS, ...GEAR_VIEW_IDS]);
 export const VIEW_IDS = MULTI_VIEW_IDS;
-export const MULTI_PRESETS = Object.freeze({five: ['face_front', 'face_left', 'body_front', 'body_left', 'body_back'], basic: ['face_front', 'body_front', 'body_left', 'body_back'], turnaround: ['body_front', 'body_left', 'body_back'], single: ['body_front'], head: MULTI_VIEW_IDS.slice(0, 6), clothing: ['clothing_front', 'clothing_back'], detail: [...MULTI_VIEW_IDS]});
+export const MULTI_PRESETS = Object.freeze({five: ['face_front', 'face_left', 'body_front', 'body_left', 'body_back'], basic: ['face_front', 'body_front', 'body_left', 'body_back'], turnaround: ['body_front', 'body_left', 'body_back'], single: ['body_front'], head: MULTI_VIEW_IDS.slice(0, 6), clothing: ['clothing_front', 'clothing_back'], detail: [...CORE_VIEW_IDS]});
 export const PRESETS = MULTI_PRESETS;
 export const V13_PRESETS = Object.freeze({five: PRESETS.five, basic: PRESETS.basic, turnaround: PRESETS.turnaround, single: PRESETS.single, seven: [...PRESETS.five, 'hands', 'feet'], head: PRESETS.head, clothing: PRESETS.clothing, detail: PRESETS.detail});
 export const IMAGE_RESOLUTION_PROFILES = Object.freeze(['current', 'high', 'max_8mp', 'max_16mp']);

@@ -10,7 +10,7 @@ from h3_character_sheet.minimax_image_preview import compile_preview_request
 from h3_character_sheet.on_compiler_13 import compile_reference13_state
 from h3_character_sheet.reference_v13_compiler import compile_reference_v13_state
 from h3_character_sheet.state_13 import DEFAULT_STATE, serialize_reference13_state
-from h3_character_sheet.view_catalog_13 import PRESETS, VIEW_IDS
+from h3_character_sheet.view_catalog_13 import PRESETS, CORE_VIEW_IDS as VIEW_IDS
 
 
 class MiniMaxImageTests(unittest.TestCase):
