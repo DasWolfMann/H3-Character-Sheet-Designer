@@ -54,13 +54,15 @@ SETTINGS = {
     ('footwear_state', 'unshod'): 'Shoes removed; retain reference socks or tights.',
     ('clothing_type', 'pants'): 'Trousers for the lower garment.',
     ('clothing_type', 'skirt_robe'): 'Skirt or robe for the lower garment.',
-    ('clothing_type', 'hanfu_robe'): ('Hanfu-style robe: cross collar with the left front panel over the right, '
-                                      'sash-tied waist, long continuous hem to the ankles.'),
-    ('clothing_type', 'sect_uniform'): ('Layered sect uniform: inner robe collar and hem showing beneath a matching outer robe, '
-                                        'belted waist, side-slit outer hem over trousers.'),
-    ('clothing_type', 'wide_sleeves'): ('Robe with wide, deep hanging sleeves that fall well below the wrists, '
+    # The Wuxia / Xianxia presets are traditional Chinese garments, not Japanese ones.
+    ('clothing_type', 'hanfu_robe'): ('Traditional Chinese Hanfu robe: jiaoling cross collar with the left front panel over the right, '
+                                      'wide cloth sash at the waist, long continuous hem to the ankles.'),
+    ('clothing_type', 'sect_uniform'): ('Chinese Xianxia sect uniform in Hanfu construction: cross-collar inner robe showing '
+                                        'beneath a matching outer robe, cloth sash or jade-ornamented belt, '
+                                        'side-slit outer hem over trousers.'),
+    ('clothing_type', 'wide_sleeves'): ('Chinese Hanfu robe with wide, deep hanging sleeves that fall well below the wrists, '
                                         'long continuous hem; hands stay visible.'),
-    ('clothing_type', 'martial_robe'): ('Wuxia martial outfit: fitted cross-collar jacket or knee-length side-slit robe, '
+    ('clothing_type', 'martial_robe'): ('Chinese Wuxia martial outfit: fitted cross-collar jacket or knee-length side-slit robe, '
                                         'wide cloth belt, trousers, wrapped cloth forearm bracers.'),
 }
 # Outfit presets that change more than the lower garment.
