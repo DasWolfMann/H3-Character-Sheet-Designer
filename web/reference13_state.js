@@ -14,7 +14,7 @@ export const EXPRESSION_VIEW_IDS = Object.freeze(['neutral', 'joy', 'surprise', 
   .map(expression => `expression_${expression}`));
 export const REFERENCE_INPUTS = ['reference_image_1', 'reference_image_2', 'reference_image_3'];
 export const REFERENCE_ROLES = ['same_character', 'face', 'head', 'clothing', 'clothing_front', 'clothing_back', 'hands', 'footwear'];
-export const SETTINGS = Object.freeze({hand_state: ['reference', 'bare', 'gloved'], clothing_mode: ['worn', 'garment'], clothing_type: ['reference', 'pants', 'skirt_robe'], footwear_state: ['reference', 'shod', 'unshod']});
+export const SETTINGS = Object.freeze({hand_state: ['reference', 'bare', 'gloved'], clothing_mode: ['worn', 'garment'], clothing_type: ['reference', 'pants', 'skirt_robe', 'hanfu_robe', 'sect_uniform', 'wide_sleeves', 'martial_robe'], footwear_state: ['reference', 'shod', 'unshod']});
 export const DEFAULTS = Object.freeze(Object.fromEntries(Object.entries(SETTINGS).map(([field, values]) => [field, values[0]])));
 export const HAND_STATES = SETTINGS.hand_state;
 export const CLOTHING_MODES = SETTINGS.clothing_mode;

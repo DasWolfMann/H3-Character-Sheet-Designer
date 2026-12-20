@@ -547,13 +547,13 @@ export function createDesignerUI({controller, v13 = false, imageNode = false, ve
   function renderRoles() {
     const ja = language === 'ja';
     const labels = ja ? {clothing_type: '衣装の型', hand_state: '手', footwear_state: '足・履物'} : {clothing_type: 'Clothing shape', hand_state: 'Hands', footwear_state: 'Feet'};
-    const options = ja ? {reference: 'Auto', pants: 'パンツ', skirt_robe: 'スカート・ローブ', bare: '素手', gloved: 'グローブ', shod: '靴あり', unshod: '靴なし'} : {reference: 'Auto', pants: 'Pants', skirt_robe: 'Skirt / robe', bare: 'Bare hands', gloved: 'Gloves', shod: 'Footwear on', unshod: 'Footwear off'};
+    const options = ja ? {reference: 'Auto', pants: 'パンツ', skirt_robe: 'スカート・ローブ', hanfu_robe: '漢服ローブ', sect_uniform: '門派の重ね着制服', wide_sleeves: '広袖ローブ', martial_robe: '武侠の武術装束', bare: '素手', gloved: 'グローブ', shod: '靴あり', unshod: '靴なし'} : {reference: 'Auto', pants: 'Pants', skirt_robe: 'Skirt / robe', hanfu_robe: 'Hanfu robe', sect_uniform: 'Layered sect uniform', wide_sleeves: 'Wide-sleeved robe', martial_robe: 'Wuxia martial outfit', bare: 'Bare hands', gloved: 'Gloves', shod: 'Footwear on', unshod: 'Footwear off'};
     const tips = ja ? {
-      clothing_type: '参照の衣装形状を維持、またはパンツ／スカート・ローブを指定。全身と衣装の前後に適用します。',
+      clothing_type: '参照の衣装形状を維持、またはパンツ／スカート・ローブ／武侠・仙侠の衣装（漢服、門派制服、広袖、武術装束）を指定。全身と衣装の前後に適用します。',
       hand_state: '参照維持／素手／グローブ。手の詳細と全身ビューに適用します。',
       footwear_state: '参照維持／靴あり／靴なし。足の詳細と全身ビューに適用。靴なしでも靴下・タイツは維持します。',
     } : {
-      clothing_type: 'Follow the reference shape or choose pants / skirt or robe. Applies to full-body and front/back outfit views.',
+      clothing_type: 'Follow the reference shape, choose pants / skirt or robe, or pick a Wuxia / Xianxia outfit (Hanfu robe, sect uniform, wide sleeves, martial outfit). Applies to full-body and front/back outfit views.',
       hand_state: 'Follow the reference, bare hands or gloves. Applies to hand details and full-body views.',
       footwear_state: 'Follow the reference, footwear on or off. Applies to foot details and full-body views. Footwear off preserves compatible socks and tights.',
     };

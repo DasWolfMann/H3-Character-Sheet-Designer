@@ -139,7 +139,11 @@ class MiniMaxImageTests(unittest.TestCase):
         self.assertNotIn('right of those same two side-by-side outfit areas', edited['prompt'])
 
         for clothing_type, instruction in (('pants', 'Trousers for the lower garment.'),
-                                           ('skirt_robe', 'Skirt or robe for the lower garment.')):
+                                           ('skirt_robe', 'Skirt or robe for the lower garment.'),
+                                           ('hanfu_robe', 'Hanfu-style robe'),
+                                           ('sect_uniform', 'Layered sect uniform'),
+                                           ('wide_sleeves', 'wide, deep hanging sleeves'),
+                                           ('martial_robe', 'Wuxia martial outfit')):
             with self.subTest(clothing_type=clothing_type):
                 raw = json.dumps({**state, 'clothing_type': clothing_type})
                 selected = compile_minimax_image_state(raw, use_layout_image=True)
@@ -149,7 +153,8 @@ class MiniMaxImageTests(unittest.TestCase):
                 for view in ('clothing_front', 'clothing_back'):
                     record, = [text for text in selected['view_prompts'] if text.startswith(f'{view}:')]
                     self.assertIn('original cut, sleeve length, and hem', record)
-                    self.assertIn('selected lower-garment shape takes precedence', record)
+                    shape = 'lower-garment' if clothing_type in ('pants', 'skirt_robe') else 'outfit'
+                    self.assertIn(f'selected {shape} shape takes precedence', record)
                     self.assertIn(instruction, record)
 
         robe = {**state, 'clothing_type': 'skirt_robe'}

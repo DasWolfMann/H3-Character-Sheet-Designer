@@ -1,3 +1,7 @@
+# Unreleased
+
+- Add four Wuxia / Xianxia choices to Clothing shape in MiniMax H3 Image and P-H3: Hanfu robe, Layered sect uniform, Wide-sleeved robe and Wuxia martial outfit. Each adds an outfit-level instruction to the full-body and clothing views; head-only sheets are unchanged. Not yet checked against real H3 output.
+
 # v1.5.5
 
 Use the selected screen direction consistently in profile and three-quarter prompts, layout data, and view help.
