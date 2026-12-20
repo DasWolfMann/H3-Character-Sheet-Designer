@@ -16,6 +16,25 @@ export const V13_PRESETS = Object.freeze({five: PRESETS.five, basic: PRESETS.bas
 export const IMAGE_RESOLUTION_PROFILES = Object.freeze(['current', 'high', 'max_8mp', 'max_16mp']);
 export const EXPRESSION_VIEW_IDS = Object.freeze(['neutral', 'joy', 'surprise', 'anger', 'sadness', 'confusion']
   .map(expression => `expression_${expression}`));
+// Named expression prompt sets. A preset only fills the per-slot view_prompts overrides.
+// Mirrored in h3_character_sheet/view_catalog_13.py; keep the text identical.
+export const EXPRESSION_PRESETS = Object.freeze({
+  cultivator: Object.freeze({
+    expression_neutral: "Show the serene stillness of a Chinese Daoist cultivator in deep meditation: eyes half-closed, relaxed brow, steady breathing as qi circulates.",
+    expression_joy: "Show the faint, knowing smile of a composed Chinese xianxia immortal: calm eyes, one corner of the mouth slightly raised.",
+    expression_surprise: "Show the sudden enlightenment of a Chinese cultivator at the moment of breakthrough: eyes wide and bright, lips parted, as if grasping a profound insight.",
+    expression_anger: "Show the cold killing intent of a Chinese wuxia swordsman: a piercing, unblinking stare, brows drawn low, jaw set, the face otherwise still and icy.",
+    expression_sadness: "Show a Chinese cultivator's qi-surging defiance: teeth gritted, brows furrowed, eyes blazing with resolve, a thin trace of blood at one corner of the mouth, refusing to yield.",
+    expression_confusion: "Show the cold, arrogant disdain of a Chinese xianxia young master: chin slightly raised, eyes looking down with contempt, mouth in a thin, dismissive line.",
+  }),
+});
+/** 'standard' when no expression slot is edited, a preset name when all six match it, otherwise 'custom'. */
+export function expressionPresetOf(state) {
+  const current = Object.fromEntries(Object.entries(state?.view_prompts ?? {}).filter(([view]) => EXPRESSION_VIEW_IDS.includes(view)));
+  if (!Object.keys(current).length) return 'standard';
+  return Object.entries(EXPRESSION_PRESETS).find(([, prompts]) => EXPRESSION_VIEW_IDS.every(view => current[view] === prompts[view])
+    && Object.keys(current).length === EXPRESSION_VIEW_IDS.length)?.[0] ?? 'custom';
+}
 export const REFERENCE_INPUTS = ['reference_image_1', 'reference_image_2', 'reference_image_3'];
 export const REFERENCE_ROLES = ['same_character', 'face', 'head', 'clothing', 'clothing_front', 'clothing_back', 'hands', 'footwear'];
 export const SETTINGS = Object.freeze({hand_state: ['reference', 'bare', 'gloved'], clothing_mode: ['worn', 'garment'], clothing_type: ['reference', 'pants', 'skirt_robe', 'hanfu_robe', 'sect_uniform', 'wide_sleeves', 'martial_robe'], footwear_state: ['reference', 'shod', 'unshod']});
@@ -116,6 +135,16 @@ export class Reference13Controller extends DesignerController {
     const next = this.state.schema_version < 3 ? promote(this.state) : structuredClone(this.state);
     next.view_prompts ??= {};
     if (text === null) delete next.view_prompts[view]; else next.view_prompts[view] = text;
+    if (!Object.keys(next.view_prompts).length) delete next.view_prompts;
+    return this.commit(next);
+  }
+  applyExpressionPreset(name) {
+    if (name !== 'standard' && !Object.hasOwn(EXPRESSION_PRESETS, name)) fail('setting', 'expression_preset');
+    this.syncFromSource();
+    if (!this.state || expressionPresetOf(this.state) === name) return false;
+    const next = this.state.schema_version < 3 ? promote(this.state) : structuredClone(this.state);
+    const kept = Object.entries(next.view_prompts ?? {}).filter(([view]) => !EXPRESSION_VIEW_IDS.includes(view));
+    next.view_prompts = {...Object.fromEntries(kept), ...(EXPRESSION_PRESETS[name] ?? {})};
     if (!Object.keys(next.view_prompts).length) delete next.view_prompts;
     return this.commit(next);
   }

@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {pathToFileURL} from 'node:url';
-import {DEFAULT_JSON, EXPRESSION_VIEW_IDS, effectiveViews, parseReference13State} from '../../web/reference13_state.js';
+import {DEFAULT_JSON, EXPRESSION_PRESETS, EXPRESSION_VIEW_IDS, effectiveViews, parseReference13State} from '../../web/reference13_state.js';
 import {installDesigner} from '../../web/reference13_integration.js';
 let JSDOM;
 try { ({JSDOM} = await import(process.env.H3_JSDOM_PATH ? pathToFileURL(process.env.H3_JSDOM_PATH).href : 'jsdom')); } catch {}
@@ -255,6 +255,34 @@ for (const nodeType of ['MiniMaxH3ImageCharacterSheetDesigner', 'H3CharacterShee
     reset.click(); h.resolve(); await tick();
     assert.equal(input.value, 'Default expression_joy');
     assert(!JSON.parse(original.value).view_prompts);
+  });
+}
+
+for (const nodeType of ['MiniMaxH3ImageCharacterSheetDesigner', 'H3CharacterSheetDesignerReferenceV13']) {
+  domTest(nodeType + ' applies and clears the cultivator expression set', async t => {
+    const h = setup(); t.after(h.cleanup);
+    const {record, original} = h.node(nodeType), root = record.ui.root;
+    const panel = root.querySelector('.h3-view-prompts'), picker = panel.querySelector('.h3-prompt-picker');
+    const select = panel.querySelector('[data-expression-preset]'), row = select.closest('.h3-preset-row');
+    const input = panel.querySelector('textarea');
+    root.querySelector('[data-tab="prompts"]').click();
+    assert(row.hidden);
+    root.querySelector('[data-expression-sheet]').click(); h.resolve(); await tick();
+    assert(!row.hidden); assert.equal(select.value, 'standard');
+    choose(select, 'cultivator'); h.resolve(); await tick();
+    const saved = JSON.parse(original.value);
+    assert.deepEqual(saved.view_prompts, {...EXPRESSION_PRESETS.cultivator});
+    assert.equal(select.value, 'cultivator');
+    assert.match(picker.querySelector('[value="expression_anger"]').getAttribute('aria-label'), /4.*Killing intent.*lower left/);
+    picker.querySelector('[value="expression_anger"]').click();
+    assert.equal(input.value, EXPRESSION_PRESETS.cultivator.expression_anger);
+    input.value = 'My own glare'; input.dispatchEvent(new Event('input'));
+    panel.querySelector('button').click(); h.resolve(); await tick();
+    assert.equal(select.value, 'custom');
+    assert.match(picker.querySelector('[value="expression_anger"]').getAttribute('aria-label'), /4.*Anger/);
+    choose(select, 'standard'); h.resolve(); await tick();
+    assert(!JSON.parse(original.value).view_prompts);
+    assert.equal(select.value, 'standard');
   });
 }
 

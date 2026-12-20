@@ -1,4 +1,4 @@
-import {VIEW_IDS, EXPRESSION_VIEW_IDS, PART_IDS, PART_PROMPT_MAX_LENGTH, PRESETS, V13_PRESETS, IMAGE_RESOLUTION_PROFILES, CLOTHING_VIEWS, effectiveViews, presetOf, StateError} from './reference13_state.js';
+import {VIEW_IDS, EXPRESSION_VIEW_IDS, EXPRESSION_PRESETS, expressionPresetOf, PART_IDS, PART_PROMPT_MAX_LENGTH, PRESETS, V13_PRESETS, IMAGE_RESOLUTION_PROFILES, CLOTHING_VIEWS, effectiveViews, presetOf, StateError} from './reference13_state.js';
 import {createArtwork, createGuideArtwork, createExpressionOutline, createGearOutline, GEAR_VIEWS} from './reference13_artwork.js';
 import {MULTI_VIEW_IDS, MULTI_PRESETS, REFERENCE_INPUTS, REFERENCE_ROLES, SETTINGS, DEFAULTS, MULTI_MIRRORED_VIEWS} from './reference13_state.js';
 let sequence = 0;
@@ -8,6 +8,17 @@ const expressionLabels = {
   ja: {names: ['平常', '笑顔', '驚き', '怒り', '号泣', '恐怖・震え'],
     positions: ['上段左', '上段中央', '上段右', '下段左', '下段中央', '下段右']},
 };
+// Slot names shown while every expression slot matches a named preset.
+const expressionPresetNames = {
+  en: {standard: 'Standard', cultivator: 'Chinese cultivator · 修仙 (Wuxia / Xianxia)', custom: 'Custom',
+    cultivator_names: ['Meditation · 入定', 'Knowing smile · 淡笑', 'Enlightenment · 顿悟', 'Killing intent · 杀气', 'Qi-surging defiance · 不屈', 'Arrogant disdain · 傲慢']},
+  ja: {standard: '標準', cultivator: '中華修仙者（武侠・仙侠）', custom: 'カスタム',
+    cultivator_names: ['入定', '淡笑', '頓悟', '殺気', '不屈', '傲慢']},
+};
+function expressionNames(lang, state) {
+  const preset = expressionPresetOf(state);
+  return expressionPresetNames[lang][`${preset}_names`] ?? expressionLabels[lang].names;
+}
 const promptViewNames = {
   en: {face_front: 'Front portrait', body_front: 'Full-body front', body_left: 'Full body facing right', body_back: 'Full-body back'},
   ja: {face_front: '正面の顔', body_left: '右向きの全身側面'},
@@ -435,7 +446,15 @@ export function createDesignerUI({controller, v13 = false, imageNode = false, ve
     viewDirty = false;
     controller.setViewPrompt(selectedView, null);
   }));
-  viewEditor.append(viewSummary, viewPicker, viewInput, viewHelp, viewApply, viewReset);
+  const expressionPresetRow = element('div', 'h3-preset-row h3-expression-preset-row'), expressionPresetLabel = element('label');
+  const expressionPreset = element('select', 'h3-select'); expressionPreset.id = `${id}-expression-preset`;
+  expressionPreset.dataset.expressionPreset = ''; expressionPresetLabel.htmlFor = expressionPreset.id;
+  for (const name of ['standard', ...Object.keys(EXPRESSION_PRESETS), 'custom']) {
+    const option = element('option'); option.value = name; option.disabled = name === 'custom'; expressionPreset.append(option);
+  }
+  expressionPresetRow.append(expressionPresetLabel, expressionPreset);
+  listen(expressionPreset, 'change', () => act(() => { viewDirty = false; controller.applyExpressionPreset(expressionPreset.value); }));
+  viewEditor.append(viewSummary, expressionPresetRow, viewPicker, viewInput, viewHelp, viewApply, viewReset);
   viewPreview.append(viewPreviewSummary, viewPreviewText); promptsPanel.append(viewEditor, viewPreview);
   if (v13) root.append(promptsPanel);
   // Keep node dragging out of text controls, but let browser keyboard accessibility work.
@@ -474,7 +493,13 @@ export function createDesignerUI({controller, v13 = false, imageNode = false, ve
     const ja = language === 'ja', current = controller.isCurrentPreview;
     const expressions = Boolean(state?.expression_sheet);
     const editableViews = expressions ? EXPRESSION_VIEW_IDS : VIEW_IDS;
-    const labels = expressionLabels[ja ? 'ja' : 'en'];
+    const labels = {...expressionLabels[ja ? 'ja' : 'en'], names: expressionNames(ja ? 'ja' : 'en', state)};
+    const presetNames = expressionPresetNames[ja ? 'ja' : 'en'];
+    expressionPresetRow.hidden = !expressions;
+    expressionPresetLabel.textContent = ja ? '表情セット' : 'Expression set';
+    expressionPreset.disabled = !state;
+    for (const option of expressionPreset.options) option.textContent = presetNames[option.value];
+    expressionPreset.value = expressionPresetOf(state);
     viewSummary.textContent = expressions ? (ja ? '表情のプロンプトを編集' : 'Edit expression prompts')
       : (ja ? 'ビューのプロンプトを編集' : 'Edit view prompts');
     viewApply.textContent = ja ? '適用' : 'Apply';
@@ -616,7 +641,7 @@ export function createDesignerUI({controller, v13 = false, imageNode = false, ve
     canvas.hidden = !valid; empty.hidden = valid; gallery.hidden = true;
     empty.textContent = controller.error ? t.invalid : controller.previewError ? t.unavailable : t.empty;
     const expressions = Boolean(controller.state?.expression_sheet);
-    const key = valid ? JSON.stringify([p.semantic_layout, p.guide_geometry, useLayoutImage(), expressions && language]) : null;
+    const key = valid ? JSON.stringify([p.semantic_layout, p.guide_geometry, useLayoutImage(), expressions && [language, expressionNames(language, controller.state)]]) : null;
     if (key !== lastPreviewKey) {
       canvas.replaceChildren(); lastPreviewKey = key;
       if (valid && (useLayoutImage() || (v13 && p.guide_geometry))) {
@@ -629,7 +654,7 @@ export function createDesignerUI({controller, v13 = false, imageNode = false, ve
           if (panel.blank && GEAR_VIEWS.includes(panel.id)) box.append(createGearOutline(panel.id));
           if (expressions) {
             const index = EXPRESSION_VIEW_IDS.indexOf(panel.id);
-            const label = `${index + 1}. ${expressionLabels[language].names[index]}`;
+            const label = `${index + 1}. ${expressionNames(language, controller.state)[index]}`;
             box.classList.add('h3-expression-panel');
             box.append(createExpressionOutline(panel.id), element('span', 'h3-expression-name', label));
           }

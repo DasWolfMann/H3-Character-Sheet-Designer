@@ -2,7 +2,7 @@
 from .appearance_policy_13 import ROLE_NAMES, build_appearance_policy, unused_reference_instructions
 from .head_six import HEAD_SIX_FRAMING, HEAD_SIX_PANELS, _head_six_guide
 from .reference_compiler import STYLE_PROMPTS
-from .view_catalog_13 import EXPRESSION_CONTENT_ALIASES, EXPRESSION_DESCRIPTIONS
+from .view_catalog_13 import EXPRESSION_CONTENT_ALIASES, EXPRESSION_DESCRIPTIONS, EXPRESSION_PRESETS
 
 
 def apply_expression_sheet(result, style):
@@ -54,3 +54,28 @@ def apply_expression_sheet(result, style):
     lines.append(style_instruction or 'Match the rendering style of <Picture 1>.')
     result.update(prompt='\n'.join(lines), guide_geometry=geometry, default_view_prompts=defaults, view_prompts=records)
     return result
+
+
+def apply_expression_preset(state, name):
+    """Return a copy of state with the six expression prompts set to a named preset.
+
+    'standard' clears the expression overrides so the built-in descriptions apply.
+    Prompts for other views are kept.
+    """
+    if name != 'standard' and name not in EXPRESSION_PRESETS:
+        raise ValueError(f'Unknown expression preset: {name!r}')
+    prompts = {view: text for view, text in state.get('view_prompts', {}).items()
+               if view not in EXPRESSION_DESCRIPTIONS}
+    prompts.update(EXPRESSION_PRESETS.get(name, {}))
+    result = {key: value for key, value in state.items() if key != 'view_prompts'}
+    if prompts:
+        result['view_prompts'] = prompts
+    return result
+
+
+def expression_preset_of(state):
+    """Name the preset the saved expression prompts match: 'standard', a preset name, or 'custom'."""
+    current = {view: text for view, text in state.get('view_prompts', {}).items() if view in EXPRESSION_DESCRIPTIONS}
+    if not current:
+        return 'standard'
+    return next((name for name, prompts in EXPRESSION_PRESETS.items() if prompts == current), 'custom')
