@@ -12,7 +12,8 @@ REFERENCE_INPUTS = tuple(f'reference_image_{i}' for i in range(1, 4))
 SETTINGS = {
     'hand_state': ('reference', 'bare', 'gloved'),
     'clothing_mode': ('worn', 'garment'),
-    'clothing_type': ('reference', 'pants', 'skirt_robe'),
+    # Wuxia / Xianxia outfit presets follow the original lower-garment shapes.
+    'clothing_type': ('reference', 'pants', 'skirt_robe', 'hanfu_robe', 'sect_uniform', 'wide_sleeves', 'martial_robe'),
     'footwear_state': ('reference', 'shod', 'unshod'),
 }
 DEFAULTS = {field: values[0] for field, values in SETTINGS.items()}

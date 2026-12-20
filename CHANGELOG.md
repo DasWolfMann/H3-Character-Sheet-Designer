@@ -1,6 +1,7 @@
 # Unreleased
 
-Add an **Expression set** picker to the expression sheet's Prompts tab with a Chinese cultivator (Wuxia / Xianxia) preset. It writes the six per-portrait prompt overrides, so saved workflows stay compatible with v1.5.5. Python helpers `apply_expression_preset` and `expression_preset_of` mirror the JS controller.
+- Add four Wuxia / Xianxia choices to Clothing shape in MiniMax H3 Image and P-H3: Chinese Hanfu robe, Xianxia sect uniform, Hanfu wide-sleeved robe and Wuxia martial outfit. All four name traditional Chinese garments so the model does not drift toward Japanese kimono or hakama. Each adds an outfit-level instruction to the full-body and clothing views; head-only sheets are unchanged. Not yet checked against real H3 output.
+- Add an **Expression set** picker to the expression sheet's Prompts tab with a Chinese cultivator (Wuxia / Xianxia) preset. It writes the six per-portrait prompt overrides, so saved workflows stay compatible with v1.5.5. Python helpers `apply_expression_preset` and `expression_preset_of` mirror the JS controller.
 
 # v1.5.5
 

@@ -114,6 +114,31 @@ console.log(JSON.stringify(JSON.parse(input).map(raw => {try {parseState(raw);re
         self.assertEqual(raw, compiled['state_json'])
         self.assertEqual((compiled['width'], compiled['height']), (2208, 1280))
 
+    def test_reference13_settings_and_wuxia_outfits_match(self):
+        from h3_character_sheet.state_13 import DEFAULT_STATE as V3_DEFAULT, SETTINGS, parse_reference13_state, serialize_reference13_state
+        script = """
+import {SETTINGS, parseReference13State, serializeReference13State} from './web/reference13_state.js';
+let input = ''; for await (const part of process.stdin) input += part;
+const {states, unknown} = JSON.parse(input);
+let rejected = false; try { parseReference13State(unknown); } catch { rejected = true; }
+console.log(JSON.stringify({settings: SETTINGS, rejected,
+  states: states.map(raw => serializeReference13State(parseReference13State(raw)))}));
+"""
+        states = [json.dumps({**V3_DEFAULT, 'views': ['body_front', 'clothing_front', 'clothing_back'], 'clothing_type': value})
+                  for value in SETTINGS['clothing_type']]
+        unknown = json.dumps({**V3_DEFAULT, 'clothing_type': 'qipao'})
+        result = subprocess.run(['node', '--input-type=module', '-e', script], cwd=ROOT,
+                                input=json.dumps({'states': states, 'unknown': unknown}),
+                                text=True, capture_output=True, check=True)
+        actual = json.loads(result.stdout)
+        self.assertEqual(actual['settings'], {field: list(values) for field, values in SETTINGS.items()})
+        for value in ('hanfu_robe', 'sect_uniform', 'wide_sleeves', 'martial_robe'):
+            self.assertIn(value, actual['settings']['clothing_type'])
+        self.assertEqual(actual['states'], [serialize_reference13_state(parse_reference13_state(raw)) for raw in states])
+        self.assertTrue(actual['rejected'])
+        with self.assertRaises(Exception):
+            parse_reference13_state(unknown)
+
 
 if __name__ == '__main__':
     unittest.main()
